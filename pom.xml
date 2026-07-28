@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.lab</groupId>
+    <artifactId>fastjson-rce-lab</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>fastjson-rce-lab</name>
+    <description>Fastjson 1.2.68-1.2.83 RCE (CVE-2026-16723) Vulnerable Lab Environment - FOR SECURITY RESEARCH ONLY</description>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Vulnerable Fastjson 1.2.83 - the last 1.x release, affected by CVE-2026-16723 -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>1.2.83</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>fastjson-rce-lab</finalName>
+        <plugins>
+            <!-- spring-boot-maven-plugin: produces an executable fat-JAR.
+                 The fat-JAR uses LaunchedURLClassLoader, which is a REQUIRED
+                 condition for the CVE-2026-16723 exploit chain to work. -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
